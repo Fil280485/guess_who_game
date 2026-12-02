@@ -999,7 +999,7 @@
                 this.currentCharacters = [...characters];
 
                 // Set target character based on trial number
-                const trialTargets = [5, 13, 19, 2]; // Character indices for trials 1-4
+                const trialTargets = [5, 13, 17, 2]; // Character indices for trials 1-4
                 this.targetCharacter = characters[trialTargets[trialNumber - 1]];
 
                 this.clearSelection();
@@ -1048,15 +1048,36 @@
                     // Update UI
                     this.updateImages();
                     
-                    // Check win condition
+                    // Automatically complete trial if only one character remains
                     if (this.currentCharacters.length === 1) {
-                        const winner = this.currentCharacters[0].name === this.targetCharacter.name;
-                        if (winner) {
-                            this.addToHistory("Congratulations! You found the target character!", "info");
-                            alert("Congratulations! You found the target character!");
+                    
+                        const remainingCharacter = this.currentCharacters[0];
+                    
+                        if (remainingCharacter.name === this.targetCharacter.name) {
+                    
+                            this.addToHistory(
+                                `Trial ${this.currentTrial} completed automatically. Only one possible character remained.`,
+                                "info"
+                            );
+                    
+                            alert(
+                                `Correct! Only one character remained, so Trial ${this.currentTrial} has been completed automatically.`
+                            );
+                    
+                            this.advanceTrial();
+                    
+                            return;
+                    
                         } else {
-                            this.addToHistory("Game Over! Wrong guess.", "info");
-                            alert("Game Over! Wrong guess.");
+                    
+                            this.addToHistory(
+                                "Error: filtering left the wrong character.",
+                                "info"
+                            );
+                    
+                            alert(
+                                "Something went wrong: the remaining character does not match the target."
+                            );
                         }
                     }
                     
