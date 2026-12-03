@@ -1141,80 +1141,62 @@
             
             exportHistoryToCSV(completionCode) {
 
-                try {
-
-                    const timestamp =
-                        new Date().toISOString();
-
-                    const filename =
-                        `game_history_${timestamp.replace(/[:.]/g, '-')}.csv`;
-
-                    let csvContent = '';
-
-                    csvContent += `"Completion Code","${completionCode}"\n`;
-                    csvContent += `"Completion Timestamp","${timestamp}"\n\n`;
-
-                    csvContent += '"Game History"\n';
-
-                    const entries =
-                        this.historyContent.querySelectorAll('.history-entry');
-
-                    entries.forEach(entry => {
-                        csvContent += `"${entry.textContent}"\n`;
-                    });
-
-                    // Upload to Power Automate / OneDrive
-
-                    fetch("https://defaultd47b090e3f5a4ca084d09f89d269f1.75.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/13/workflows/5e938649f6354993af74fa37268e719a/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=8zPGT84xTvpito0j7EDKW4DcLpqDwXITW5KbtrpTtm0", {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
-                        body: JSON.stringify({
-                            filename: filename,
-                            csv: csvContent
-                        })
-                    })
-                    .then(async response => {
-
-                        console.log("Status:", response.status);
-
-                        const text = await response.text();
-
-                        console.log("Response:", text);
-
-                    })
-                    .catch(error => {
-                        console.error(error);
-                    }); 
-
-                    // Also download local backup
-
-                    const blob =
-                        new Blob([csvContent], { type: 'text/csv' });
-
-                    const url =
-                        URL.createObjectURL(blob);
-
-                    const a =
-                        document.createElement('a');
-
-                    a.href = url;
-                    a.download = filename;
-
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-
-                    return true;
-
-                } catch (e) {
-
-                    alert(`Failed to save history: ${e}`);
-                    return false;
-
+                 try {
+                
+                  const timestamp =
+                   new Date().toISOString();
+                
+                  const filename =
+                   `game_history_${timestamp.replace(/[:.]/g, '-')}.csv`;
+                
+                  let csvContent = '';
+                
+                  csvContent += `"Completion Code","${completionCode}"\n`;
+                  csvContent += `"Completion Timestamp","${timestamp}"\n\n`;
+                
+                  csvContent += '"Game History"\n';
+                
+                  const entries =
+                   this.historyContent.querySelectorAll('.history-entry');
+                
+                  entries.forEach(entry => {
+                   csvContent += `"${entry.textContent}"\n`;
+                  });
+                
+                  // Upload to Power Automate / OneDrive
+                
+                  fetch("https://defaultd47b090e3f5a4ca084d09f89d269f1.75.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/13/workflows/5e938649f6354993af74fa37268e719a/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=8zPGT84xTvpito0j7EDKW4DcLpqDwXITW5KbtrpTtm0", {
+                   method: "POST",
+                   headers: {
+                    "Content-Type": "application/json"
+                   },
+                   body: JSON.stringify({
+                    filename: filename,
+                    csv: csvContent
+                   })
+                  })
+                  .then(async response => {
+                
+                   console.log("Status:", response.status);
+                
+                   const text = await response.text();
+                
+                   console.log("Response:", text);
+                
+                  })
+                  .catch(error => {
+                   console.error(error);
+                  });
+                
+                  return true;
+                
+                 } catch (e) {
+                
+                  alert(`Failed to save history: ${e}`);
+                  return false;
+                
+                 }
                 }
-            }
             completeExperiment() {
 
                 const completionCode =
